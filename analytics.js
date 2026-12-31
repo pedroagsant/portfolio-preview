@@ -1,6 +1,6 @@
 (() => {
   const websiteId = "5e034a60-d40b-488d-be09-c9f0954e3128"; // ID público do site no Umami Cloud
-  const preview = true; // true apenas para validar a prévia
+  const preview = false; // true apenas para validar a prévia
   const allowed = preview
     ? location.hostname === "pedroagsant.github.io" && location.pathname.startsWith("/portfolio-preview/")
     : ["pedroagsantos.com", "www.pedroagsantos.com"].includes(location.hostname);
