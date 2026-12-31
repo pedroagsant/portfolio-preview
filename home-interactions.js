@@ -73,26 +73,112 @@
     }else finish();
   }
 
-  // Editorial entrance: only animate once upon entering the viewport.
-  // Content stays visible when scripts are disabled or motion is reduced.
-  if(!motion.matches&&"IntersectionObserver" in window&&"animate" in Element.prototype){
-    const targets=[
-      [".role",8,.001],[".hero-copy h1",7,.001],[".hero-copy .description",7,.001],[".avatar",22,.001],
-      ["#cases-title",7,0],[".case-feature",10,.15],[".trajectory-copy",12,0],[".systems",16,0],
-      ["#experience-title",6,0],[".experience-row",5,.15]
-    ];
-    const entrance=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(!entry.isIntersecting)return;
-        entrance.unobserve(entry.target);
-        if(motion.matches)return;
-        const {enterY,enterOpacity}=entry.target.dataset;
-        entry.target.animate([{opacity:Number(enterOpacity),transform:`translateY(${enterY}px)`},{opacity:1,transform:"none"}],{duration:480,easing:"cubic-bezier(.2,.7,.15,1)"});
-      });
-    },{threshold:.12});
-    for(const [selector,y,opacity] of targets) for(const el of document.querySelectorAll(selector)){
-      el.dataset.enterY=y;el.dataset.enterOpacity=opacity;entrance.observe(el);
+  // Reveal each group once. Keep the existing line breaks and accent markup.
+  if (!motion.matches && "IntersectionObserver" in window && "animate" in Element.prototype) {
+    const active = new Set();
+    const soft = "cubic-bezier(.24,.64,.26,1)";
+    const original = "cubic-bezier(.2,.7,.15,1)";
+    function reveal(el, y, opacity, delay=0, duration=480, easing=soft) {
+      const animation = el.animate([
+        { opacity, transform: "translateY(" + y + "px)" },
+        { opacity: 1, transform: "none" }
+      ], { duration, delay, easing, fill: "backwards" });
+      active.add(animation);
+      animation.onfinish = animation.oncancel = () => active.delete(animation);
     }
+
+    function titleLines(title) {
+      let line;
+      let index = 0;
+      for (const node of [...title.childNodes]) {
+        if (node.nodeName === "BR") {
+          line = null;
+          continue;
+        }
+        if (!line) {
+          line = document.createElement("span");
+          title.insertBefore(line, node);
+          reveal(line, 0, .24, index++ * 85);
+        }
+        line.append(node);
+      }
+    }
+
+    // Only reading progress can start these entrances. No idle or load timer.
+    const waiting = new Map();
+    function queue(el, run, opacity) {
+      waiting.set(el, {run, opacity: el.style.opacity});
+      el.style.opacity = opacity;
+    }
+    function release(el, play) {
+      const item = waiting.get(el);
+      if (!item) return;
+      waiting.delete(el);
+      el.style.opacity = item.opacity;
+      if (play && !motion.matches) item.run(el);
+    }
+    let tick = 0;
+    function measure() {
+      tick = 0;
+      if (!waiting.size || document.hidden || !innerHeight) return;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const bottom = scrollY >= max - 2;
+      if (max > 2 && !bottom && scrollY < 48 && !location.hash) return;
+      const ready = [];
+      for (const el of waiting.keys()) {
+        const r = el.getBoundingClientRect();
+        if (!r.height) continue;
+        if (bottom || r.top <= innerHeight * .66) ready.push([el, r.bottom > 0]);
+      }
+      ready.forEach(([el, play]) => release(el, play));
+    }
+    function observeReading() {
+      if (!tick && waiting.size) tick = requestAnimationFrame(measure);
+    }
+    for (const event of ['scroll','resize','pageshow','hashchange'])
+      window.addEventListener(event, observeReading, {passive:true});
+    document.addEventListener('visibilitychange', observeReading);
+    document.addEventListener('focusin', e => {
+      for (const el of waiting.keys()) if (e.target.contains(el) || el.contains(e.target)) release(el, false);
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches) for (const el of waiting.keys()) release(el, false);
+    });
+
+    for (const selector of ['#cases-title', '.case-cover', '.case-copy', '#trajectory-title', '.trajectory-copy > p']) {
+      document.querySelectorAll(selector).forEach(el => {
+        const cover = el.matches('.case-cover');
+        const opacity = cover ? .66 : .55;
+        queue(el, target => reveal(target, cover ? 5 : 8, opacity, 0, 640), opacity);
+      });
+    }
+    observeReading();
+    const groups = [
+      [".role", el => reveal(el, 0, .64, 0, 320)],
+      ["#hero-title", titleLines],
+      [".hero-copy .description", el => reveal(el, 3, .22, 230, 420)],
+      [".contact-intro, .contact-channels", el => reveal(el, el.matches(".contact-intro") ? 3 : 0, .4, el.matches(".contact-intro") ? 0 : 115, 360)],
+      [".avatar", el => reveal(el, 22, .001, 0, 480, original)],
+      [".systems", el => reveal(el, 16, 0, 0, 480, original)],
+      ["#experience-title", el => reveal(el, 3, .3, 0, 520)],
+      [".experience-row", el => reveal(el, 3, .35, 0, 400)]
+    ];
+    const entrance = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        entrance.unobserve(target);
+        if (!motion.matches) groups.find(([selector]) => target.matches(selector))?.[1](target);
+      }
+    }, {threshold: .12});
+    for (const [selector] of groups) {
+      document.querySelectorAll(selector).forEach(el => entrance.observe(el));
+    }
+    motion.addEventListener("change", () => {
+      if (motion.matches) {
+        entrance.disconnect();
+        active.forEach(animation => animation.cancel());
+      }
+    });
   }
 
   const metrics=[...document.querySelectorAll(".metric[data-count]")];
