@@ -1,0 +1,135 @@
+/* Tokens, typography and geometry from Pedro's approved portfolio.
+   One semantic layout; no breakpoint-specific duplicate DOM. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --page: #fafbfc;
+  --ink: #15242b;
+  --accent: #285e66;
+  --nav-surface: #e8eef1;
+  --line: #dbe3e6;
+  --max-width: 1440px;
+  --gutter: 90px;
+  --header-pad: 13px;
+  --brand-size: 29px;
+  --brand-leading: 38px;
+  --nav-size: 20.39px;
+  --nav-gap: 24px;
+  --nav-pad: 24px;
+  --hero-pad-top: 35px;
+  --hero-pad-bottom: 27px;
+  --hero-gap: 4px;
+  --role-size: 23.9px;
+  --role-leading: 29.88px;
+  --composition-gap: 8px;
+  --copy-pad-top: 64px;
+  --copy-pad-bottom: 60px;
+  --copy-gap: 35px;
+  --title-size: 63.28px;
+  --title-leading: 65.02px;
+  --description-size: 30.23px;
+  --description-leading: 41.48px;
+  --avatar-width: 50%;
+  --cases-pad-top: 33px;
+  --cases-pad-bottom: 42px;
+  --cases-title-size: 46px;
+  --cases-title-leading: 58px;
+}
+*,*::before,*::after {box-sizing: border-box}
+html {color-scheme: light;scroll-behavior: smooth}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-weight: 400;
+  font-variation-settings: "opsz" 14, "wght" 400;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,p,figure {margin: 0;font-weight: 400}
+a {color: inherit;text-decoration: none;-webkit-tap-highlight-color: #285e6629}
+a:focus-visible {outline: 2px solid var(--accent);outline-offset: 4px;border-radius: 4px}
+.site-header {position: sticky;top: 0;z-index: 100;background: var(--page);border-bottom: 1px solid var(--line)}
+.header-content, .hero, .cases-preview {width: 100%;max-width: var(--max-width);margin-inline: auto;padding-inline: var(--gutter)}
+.header-content {display: flex;align-items: center;justify-content: space-between;padding-block: var(--header-pad)}
+.brand {font-size: var(--brand-size);line-height: var(--brand-leading);white-space: nowrap}
+.nav {
+  display: flex;align-items: center;justify-content: center;flex: none;gap: var(--nav-gap);
+  padding-inline: var(--nav-pad);height: 48px;background: var(--nav-surface);border-radius: 100px;
+  font-size: var(--nav-size);line-height: 44px;
+}
+.nav a {display:block;min-width:44px;white-space:nowrap;text-align:center}
+.nav a:hover {color: var(--accent)}
+.hero {display: flex;flex-direction: column;gap: var(--hero-gap);padding-block: var(--hero-pad-top) var(--hero-pad-bottom)}
+.role {font-size: var(--role-size);line-height: var(--role-leading);color: var(--accent)}
+.hero-composition {display:flex;align-items:flex-start;gap:var(--composition-gap);width:100%}
+.hero-copy {flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--copy-gap);padding-block:var(--copy-pad-top) var(--copy-pad-bottom)}
+h1 {font-size:var(--title-size);line-height:var(--title-leading);overflow-wrap:break-word}
+.accent {color:var(--accent)}
+.description {font-size:var(--description-size);line-height:var(--description-leading);overflow-wrap:break-word}
+.avatar {position:relative;flex:none;width:var(--avatar-width);aspect-ratio:1334 / 1179;overflow:hidden}
+.avatar img,.avatar canvas {display:block;width:100%;height:100%;image-rendering:pixelated}
+.avatar img {position:absolute;inset:0;object-fit:cover;object-position:center}
+.avatar canvas {position:absolute;inset:0;pointer-events:none}
+.cases-preview {padding-block:var(--cases-pad-top) var(--cases-pad-bottom)}
+.cases-preview h2 {font-size:var(--cases-title-size);line-height:var(--cases-title-leading);letter-spacing:-.02em}
+@media (min-width:1024px) and (max-width:1439.98px) {
+  :root {
+    --gutter:48px;--header-pad:10px;--brand-size:27px;--brand-leading:36px;
+    --nav-size:17px;--nav-gap:16px;--nav-pad:20px;
+    --hero-pad-top:29px;--hero-pad-bottom:38px;--hero-gap:8px;
+    --role-size:19px;--role-leading:25px;--composition-gap:12px;
+    --copy-pad-top:46px;--copy-pad-bottom:56px;--copy-gap:38px;
+    --title-size:46px;--title-leading:56px;--description-size:23px;--description-leading:31px;
+    --avatar-width:46%;--cases-pad-top:34px;--cases-pad-bottom:44px;
+    --cases-title-size:40px;--cases-title-leading:50px;
+  }
+  .hero-composition {align-items:center}
+}
+@media (min-width:768px) and (max-width:1023.98px) {
+  :root {
+    --gutter:36px;--header-pad:9px;--brand-size:26px;--brand-leading:34px;
+    --nav-size:15px;--nav-gap:13px;--nav-pad:15px;
+    --hero-pad-top:23px;--hero-pad-bottom:35px;--role-size:18px;--role-leading:23px;
+    --composition-gap:12px;--copy-pad-top:45px;--copy-pad-bottom:45px;--copy-gap:32px;
+    --title-size:40px;--title-leading:48px;--description-size:22px;--description-leading:30px;
+    --avatar-width:43%;--cases-pad-top:32px;--cases-pad-bottom:48px;
+    --cases-title-size:38px;--cases-title-leading:46px;
+  }
+  .hero-composition {align-items:center}
+  .wide-break {display:none}
+}
+@media (max-width:767.98px) {
+  :root {
+    --gutter:24px;--brand-size:22px;--brand-leading:28px;
+    --nav-size:14px;--nav-gap:17px;--nav-pad:12px;
+    --hero-pad-top:21px;--hero-pad-bottom:24px;--role-size:17px;--role-leading:23px;
+    --copy-pad-top:32px;--copy-pad-bottom:0px;--copy-gap:22px;
+    --title-size:28px;--title-leading:35px;--description-size:18px;--description-leading:26px;
+    --avatar-width:88%;--cases-pad-top:28px;--cases-pad-bottom:34px;
+    --cases-title-size:32px;--cases-title-leading:40px;
+  }
+  .header-content {flex-direction:column;align-items:flex-start;gap:4px;padding-block:9px 8px}
+  .nav {width:100%}
+  .hero-composition {flex-direction:column;align-items:center}
+  .hero-copy {flex:none;width:100%}
+  h1 {letter-spacing:-.35px}
+  .wide-break {display:none}
+  .avatar {max-width:400px}
+  .avatar canvas {display:none}
+}
+@media (max-width:350px) {
+  .nav {gap:8px;padding-inline:8px}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  .avatar canvas {display:none}
+}
+@media (max-width:1439.98px) {
+  .nav a {text-align:left}
+}
