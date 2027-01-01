@@ -1,7 +1,6 @@
 # Pedro Santos — Portfólio (prévia independente)
 
-Versão paralela em HTML, CSS e JavaScript nativos. Duas páginas públicas do portfólio original, sem dependência de runtime do Framer.
-
+Versão em HTML, CSS e JavaScript nativos. Duas páginas públicas 
 - Home: `index.html`
 - Case: `pesquisa-de-mercado/index.html`
 - Imagens e fontes locais: `assets/`
