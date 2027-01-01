@@ -1,4 +1,4 @@
-# Pedro Santos — Portfólio (prévia independente)
+# Pedro Santos — Portfólio 
 
 Versão em HTML, CSS e JavaScript nativos. Duas páginas públicas 
 - Home: `index.html`
