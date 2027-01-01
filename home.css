@@ -176,7 +176,9 @@ h3 {margin:0;font-weight:400}
 .legend button {box-shadow:inset 0 0 0 1px #8a9ea7;background-color:white}
 .legend button.on {background:var(--wash);box-shadow:inset 0 0 0 1px var(--tone)}
 .legend button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--tone)}
-#cycle-control{display:block;margin:6px auto 0;background:transparent;border:0;color:#345864;border-radius:22px;min-height:44px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-#cycle-control[hidden]{display:none}
+#cycle-control{position:absolute;z-index:2;right:3%;top:4%;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;cursor:pointer;padding:0;border-radius:50%;color:#49626b}
+#cycle-control:before{content:"";position:absolute;width:23px;height:23px;border:1px solid currentColor;border-radius:50%}
+#cycle-control:after{content:"";position:absolute;width:8px;height:8px;background:currentColor;border-radius:1px}
 #cycle-control:hover{background:#eaf0f2}
 #cycle-control:focus-visible{outline:2px solid #387982}
+#cycle-control[hidden]{display:none}

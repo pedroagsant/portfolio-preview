@@ -220,8 +220,12 @@ function inReadingArea(){
  return !document.hidden&&!document.body.classList.contains('case-open')&&r.height>0&&r.top+.48*r.height>50&&l.top+12<innerHeight-5&&p.bottom>40
 }
 function label(){
- play.textContent=showing?'■  Parar sequência':seen?'↻  Repetir sequência':'▷  Ver sequência';
- play.hidden=red.matches;
+ if(!showing&&document.activeElement===play){
+   play.blur();
+   art.tabIndex=-1;
+   art.focus({preventScroll:true});
+ }
+ play.hidden=!showing||red.matches;
 }
 function fadeLine(){line.setAttribute('opacity',0);dot.setAttribute('opacity',0)}
 function cancelCue(){
@@ -238,8 +242,8 @@ function bridge(i,t){
  line.setAttribute('opacity',alpha*.64);
  dot.setAttribute('cy',y);dot.setAttribute('opacity',alpha);
 }
-function intro(manual=false){
- if(seen||(!manual&&!inReadingArea())||sel!==-1||red.matches)return;
+function intro(){
+ if(seen||!inReadingArea()||sel!==-1||red.matches)return;
  seen=true;showing=true;label();activate(0);
  const start=performance.now();
  function tick(t){
@@ -267,12 +271,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')interacted()},true);
 document.addEventListener('visibilitychange',check);
 red.addEventListener('change',interacted);
 for(const event of ['scroll','resize','hashchange'])window.addEventListener(event,check,{passive:true});
-play.onclick=()=>{
- if(showing){interacted();return}
- clear();seen=false;
- if(!inReadingArea())document.querySelector('.trajectory-composition').scrollIntoView({block:'center',behavior:'instant'});
- intro(true);
-};
+play.onclick=interacted;
 label();check();
-
 })();
